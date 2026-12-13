@@ -1,20 +1,32 @@
 
+
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <application
-        android:allowBackup="false"
-        android:label="MotionWall"
-        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+    <uses-feature
+        android:name="android.software.live_wallpaper"
+        android:required="false" />
 
-        <activity
-            android:name=".MainActivity"
+    <application
+        android:label="MotionWall"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar"
+        android:allowBackup="false">
+
+        <service
+            android:name=".MotionWallpaperService"
+            android:label="MotionWall"
+            android:permission="android.permission.BIND_WALLPAPER"
             android:exported="true">
+
             <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
+                <action android:name="android.service.wallpaper.WallpaperService" />
             </intent-filter>
-        </activity>
+
+            <meta-data
+                android:name="android.service.wallpaper"
+                android:resource="@xml/wallpaper" />
+
+        </service>
 
     </application>
 </manifest>
